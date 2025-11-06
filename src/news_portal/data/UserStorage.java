@@ -1,21 +1,19 @@
 package news_portal.data;
 
 import news_portal.core.UserSubscriber;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class UserStorage {
-    private List<UserSubscriber> users = new ArrayList<>();
+    private final List<UserSubscriber> polzovateli = new ArrayList<>();
 
-    public void addUser(UserSubscriber u) { users.add(u); }
+    public void addUser(UserSubscriber u) { polzovateli.add(u); }
 
-    public UserSubscriber findUser(String name) {
-        return users.stream().filter(u -> u.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+    public Optional<UserSubscriber> findByName(String name) {
+        return polzovateli.stream().filter(u -> u.poluchitProfil().getName().equalsIgnoreCase(name)).findFirst();
     }
 
-    public void showAll() {
-        users.forEach(u ->
-                System.out.println(u.getName() + " | " + u.getEmail() + " | " + u.getStrategy().getClass().getSimpleName() + " | subscribed:" + u.isSubscribed())
-        );
-    }
+    public List<UserSubscriber> getAll() { return new ArrayList<>(polzovateli); }
 }

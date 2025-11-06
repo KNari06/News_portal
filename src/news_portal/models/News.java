@@ -4,9 +4,9 @@ import news_portal.core.NewsCategory;
 
 public abstract class News {
     private int id;
-    private String title;
-    private String text;
-    private NewsCategory category;
+    private final String title;
+    private final String text;
+    private final NewsCategory category;
 
     public News(String title, String text, NewsCategory category) {
         this.title = title;

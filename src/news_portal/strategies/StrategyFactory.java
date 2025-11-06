@@ -1,12 +1,11 @@
 package news_portal.strategies;
 
 public class StrategyFactory {
-    public static NotificationStrategy create(String choice) {
-        return switch (choice) {
-            case "1" -> new EmailNotification();
-            case "2" -> new SMSNotification();
-            case "3" -> new PushNotification();
-            default -> new EmailNotification();
-        };
+    public static NotificationStrategy create(String код) {
+        switch ((код == null) ? "" : код) {
+            case "2": return new SMSNotification();
+            case "3": return new PushNotification();
+            default: return new EmailNotification();
+        }
     }
 }
